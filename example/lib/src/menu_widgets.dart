@@ -7,14 +7,14 @@ class MenuWidgets extends StatelessWidget {
     super.key,
     required this.thumbnail,
     required this.title,
-    required this.user,
-    required this.viewCount,
+    required this.description,
+    // required this.viewCount,
   });
 
   final Widget thumbnail;
   final String title;
-  final String user;
-  final int viewCount;
+  final String description;
+  // final int viewCount;
 
   @override
   Widget build(BuildContext context) {
@@ -28,11 +28,11 @@ class MenuWidgets extends StatelessWidget {
             flex: 3,
             child: _VideoDescription(
               title: title,
-              user: user,
-              viewCount: viewCount,
+              description: description,
+              // viewCount: viewCount,
             ),
           ),
-          const Icon(Icons.more_vert, size: 16.0),
+          // const Icon(Icons.more_vert, size: 16.0),
         ],
       ),
     );
@@ -42,13 +42,13 @@ class MenuWidgets extends StatelessWidget {
 class _VideoDescription extends StatelessWidget {
   const _VideoDescription({
     required this.title,
-    required this.user,
-    required this.viewCount,
+    required this.description,
+    // required this.viewCount,
   });
 
   final String title;
-  final String user;
-  final int viewCount;
+  final String description;
+  // final int viewCount;
 
   @override
   Widget build(BuildContext context) {
@@ -62,9 +62,9 @@ class _VideoDescription extends StatelessWidget {
             style: const TextStyle(fontWeight: FontWeight.w500, fontSize: 14.0),
           ),
           const Padding(padding: EdgeInsets.symmetric(vertical: 2.0)),
-          Text(user, style: const TextStyle(fontSize: 10.0)),
+          Text(description, style: const TextStyle(fontSize: 10.0)),
           const Padding(padding: EdgeInsets.symmetric(vertical: 1.0)),
-          Text('$viewCount views', style: const TextStyle(fontSize: 10.0)),
+          // Text('$viewCount views', style: const TextStyle(fontSize: 10.0)),
         ],
       ),
     );
@@ -77,30 +77,49 @@ class CustomListItemExample extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Custom List Item Sample')),
+      appBar: AppBar(title: const Text('Listado de Widgets')),
       body: ListView(
         padding: const EdgeInsets.all(8.0),
         itemExtent: 106.0,
-        children: <MenuWidgets>[
-          MenuWidgets(
-            user: 'Flutter',
-            viewCount: 999000,
-            thumbnail: Container(
-              // decoration: const BoxDecoration(color: Colors.blue),
-              child: const Text('Flutter'),
+        children: [
+          InkWell(
+            onTap: () {
+              Navigator.pushNamed(context, '/button');
+            },
+            child: MenuWidgets(
+              title: 'Button',
+              thumbnail: getSimpleThumbnail('Button', Colors.blue),
+              description:
+                  'Widget botón con diferente tipos, tamaños y estados.',
             ),
-            title: 'The Flutter YouTube Channel',
           ),
-          MenuWidgets(
-            user: 'Dash',
-            viewCount: 884000,
-            thumbnail: Container(
-              decoration: const BoxDecoration(color: Colors.yellow),
-            ),
-            title: 'Announcing Flutter 1.0',
+
+          InkWell(
+            onTap: () {
+              Navigator.pushNamed(context, '/card');
+            },
+            child: MenuWidgets(
+            title: 'Card',
+            thumbnail: getSimpleThumbnail('Card', Colors.green),
+            description:
+                'Widget card compuesto de encabezado, cuerpo y pie de página. Con diferente tipos de border.',
           ),
+          ),
+
+          
         ],
       ),
     );
   }
+}
+
+Widget getSimpleThumbnail(String texto, Color color) {
+  return Container(
+    decoration: BoxDecoration(color: color),
+    width: double.infinity,
+    height: double.infinity,
+    child: Center(
+      child: Text(texto, style: TextStyle(color: Colors.white)),
+    ),
+  );
 }
