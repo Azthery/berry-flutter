@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:berry/berry.dart';
+import '../widgets/doc-appbar.dart';
 
 class PageCard extends StatelessWidget {
   const PageCard({super.key});
@@ -7,9 +8,7 @@ class PageCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Card Page'),
-      ),
+      appBar: docAppBar('Widget - Card'),
       body: Center(
         child: Card(
           child: Padding(

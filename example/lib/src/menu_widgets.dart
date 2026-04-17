@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import './widgets/doc-appbar.dart';
 
 /// Flutter code sample for custom list items.
 
@@ -77,7 +78,7 @@ class CustomListItemExample extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Listado de Widgets')),
+      appBar: docAppBar('Listado de Widgets'),
       body: ListView(
         padding: const EdgeInsets.all(8.0),
         itemExtent: 106.0,
@@ -115,7 +116,7 @@ class CustomListItemExample extends StatelessWidget {
 
 Widget getSimpleThumbnail(String texto, Color color) {
   return Container(
-    decoration: BoxDecoration(color: color),
+    decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(14.0)),
     width: double.infinity,
     height: double.infinity,
     child: Center(
