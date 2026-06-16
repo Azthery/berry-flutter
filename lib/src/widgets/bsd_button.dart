@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'assets/bsd_colors.dart';
+import '../assets/bsd_colors.dart';
 
 final berryColors = BerryColors();
 

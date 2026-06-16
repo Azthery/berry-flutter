@@ -10,11 +10,15 @@ class PageCard extends StatelessWidget {
     return Scaffold(
       appBar: docAppBar('Widget - Card'),
       body: Center(
-        child: Card(
-          child: Padding(
-            padding: const EdgeInsets.all(16.0),
-            child: Text('Este es un ejemplo de Card'),
-          ),
+        // child: Card(
+        //   child: Padding(
+        //     padding: const EdgeInsets.all(16.0),
+        //     child: Text('Este es un ejemplo de Card'),
+        //   ),
+        // ),
+        child: BsdCard(
+          child: Text('Este es un ejemplo de BsdCard'),
+          
         ),
       ),
     );

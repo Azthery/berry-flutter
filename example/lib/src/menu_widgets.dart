@@ -107,7 +107,18 @@ class CustomListItemExample extends StatelessWidget {
           ),
           ),
 
-          
+          //Input
+          InkWell(
+            onTap: () {
+              Navigator.pushNamed(context, '/input');
+            },
+            child: MenuWidgets(
+            title: 'Input',
+            thumbnail: getSimpleThumbnail('Input', Colors.orange),
+            description:
+                'Widget input con diferentes tipos de estado, tamaños y tipos de borde.',
+          ),
+          ),
         ],
       ),
     );

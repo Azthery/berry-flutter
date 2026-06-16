@@ -1,3 +1,4 @@
+import 'package:example/src/pages/page_input.dart';
 import 'package:flutter/material.dart';
 // Importamos tu librería (asegúrate de que esté en el pubspec.yaml del example)
 import './src/menu_widgets.dart';
@@ -20,6 +21,7 @@ class ShowcaseApp extends StatelessWidget {
       routes: {
         '/button': (context) => const PageButton(),
         '/card': (context) => const PageCard(),
+        '/input': (context) => const PageInput(),
       },
     );
   }
